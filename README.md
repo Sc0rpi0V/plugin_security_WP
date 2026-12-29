@@ -1,27 +1,35 @@
-### Base wp traefik 2 (if not already set)
+# Security — plugin WordPress de durcissement
 
-    git clone git@gitlab..fr:dsf/docker-dev-host.git
-    git checkout feat-traefik-v2
+Plugin WordPress qui regroupe dans une page d'administration les réglages de sécurité courants d'un site.
 
-You'll probably have to create the .env file juste create it with the informations of .env.dist.wsl ten
+## Fonctionnalités
 
-     make traefik-v2-wsl
+- **Limitation des tentatives de connexion** : verrouillage temporaire après plusieurs échecs sur `wp-login`
+  (suivi par transient, message à l'utilisateur).
+- **Restriction de l'API REST** : accès réservé aux administrateurs, ou aux administrateurs et éditeurs.
+- **Masquage de la version de WordPress** dans l'en-tête, le flux RSS et les URL des scripts et styles.
+- **Intégrité des ressources (SRI)** : ajout de l'attribut `integrity` sur les scripts et styles externes.
+- **Gestion du `.htaccess`** depuis l'administration : sauvegarde automatique, restriction par adresse IP,
+  protection des fichiers `.htaccess` / `.htpasswd`.
+- **Commandes WP-CLI** pour réinitialiser le `.htaccess` d'administration et sa sauvegarde.
+- Page d'options en onglets (connexion, htaccess, autres).
 
-### Gitlab routine before every merge request
+## Installation
 
-    git fetch -p
-	git checkout develop   (or default branch)
-	git rebase origin/develop
-	git checkout newBranch
-	git rebase origin/develop
-	git push
+Copier le dossier dans `wp-content/plugins/`, puis activer **Security** dans l'administration WordPress.
 
-### (extremely) recommanded branch name and commits
+```bash
+composer install   # dépendances de développement (tests)
+```
 
-eg branchname:
+## Tests
 
-    feature/...
+Tests unitaires avec PHPUnit et WP_Mock :
 
-eg commit :
+```bash
+vendor/bin/phpunit -c tests/phpunit.xml
+```
 
-    feature(num of ticket): "comment"
+## Licence
+
+GPL v2 ou ultérieure.
